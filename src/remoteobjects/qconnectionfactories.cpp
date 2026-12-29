@@ -9,7 +9,9 @@
 #if defined(Q_OS_QNX)
 #include "qconnection_qnx_backend_p.h"
 #endif
+#if QT_CONFIG(localserver)
 #include "qconnection_local_backend_p.h"
+#endif
 #include "qconnection_tcpip_backend_p.h"
 // END: Backends
 
@@ -264,10 +266,12 @@ QtROServerFactory::QtROServerFactory()
 #ifdef Q_OS_QNX
     registerType<QnxServerImpl>(QStringLiteral("qnx"));
 #endif
+#if QT_CONFIG(localserver)
 #ifdef Q_OS_LINUX
     registerType<AbstractLocalServerImpl>(QStringLiteral("localabstract"));
 #endif
     registerType<LocalServerImpl>(QStringLiteral("local"));
+#endif
     registerType<TcpServerImpl>(QStringLiteral("tcp"));
 }
 
@@ -286,10 +290,12 @@ QtROClientFactory::QtROClientFactory()
 #ifdef Q_OS_QNX
     registerType<QnxClientIo>(QStringLiteral("qnx"));
 #endif
+#if QT_CONFIG(localserver)
 #ifdef Q_OS_LINUX
     registerType<AbstractLocalClientIo>(QStringLiteral("localabstract"));
 #endif
     registerType<LocalClientIo>(QStringLiteral("local"));
+#endif
     registerType<TcpClientIo>(QStringLiteral("tcp"));
 }
 

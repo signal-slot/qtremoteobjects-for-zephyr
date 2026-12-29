@@ -9,7 +9,9 @@
 #include "qremoteobjectnode_p.h"
 #include "qremoteobjectpendingcall.h"
 #include "qtremoteobjectglobal.h"
+#if QT_CONFIG(localserver)
 #include "qconnection_local_backend_p.h"
+#endif
 
 #include <QtCore/qstringlist.h>
 
@@ -88,6 +90,7 @@ bool QRemoteObjectSourceIo::disableRemoting(QObject *object)
     return true;
 }
 
+#if QT_CONFIG(localserver)
 void QRemoteObjectSourceIo::setSocketOptions(QLocalServer::SocketOptions options)
 {
     if (!m_server.isNull()) {
@@ -100,6 +103,7 @@ void QRemoteObjectSourceIo::setSocketOptions(QLocalServer::SocketOptions options
         }
     }
 }
+#endif
 
 void QRemoteObjectSourceIo::registerSource(QRemoteObjectSourceBase *source)
 {

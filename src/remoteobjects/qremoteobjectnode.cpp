@@ -45,7 +45,9 @@ struct ManagedGadgetTypeEntry
 static QMutex s_managedTypesMutex;
 static QHash<int, ManagedGadgetTypeEntry> s_managedTypes;
 static QHash<int, QSet<QtROIoDeviceBase*>> s_trackedConnections;
+#if QT_CONFIG(localserver)
 static QLocalServer::SocketOptions s_localServerOptions = QLocalServer::NoOptions;
+#endif
 
 static void GadgetsStaticMetacallFunction(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
@@ -1972,6 +1974,7 @@ bool QRemoteObjectHostBasePrivate::setHostUrlBaseImpl(
         return false;
     }
     remoteObjectIo = new QRemoteObjectSourceIo(hostAddress, q);
+#if QT_CONFIG(localserver)
     QLocalServer::SocketOptions socketOptions;
     {
         QMutexLocker lock(&s_managedTypesMutex);
@@ -1979,6 +1982,7 @@ bool QRemoteObjectHostBasePrivate::setHostUrlBaseImpl(
     }
     if (socketOptions != QLocalServer::NoOptions)
         remoteObjectIo->setSocketOptions(socketOptions);
+#endif
 
     if (allowedSchemas == QRemoteObjectHostBase::AllowedSchemas::BuiltInSchemasOnly && !remoteObjectIo->startListening()) {
         setLastError(QRemoteObjectHostBase::ListenFailed);
@@ -2013,11 +2017,13 @@ bool QRemoteObjectHostBasePrivate::setHostUrlBaseImpl(
     \sa setHostUrl(), QRemoteObjectHost()
 
 */
+#if QT_CONFIG(localserver)
 void QRemoteObjectHost::setLocalServerOptions(QLocalServer::SocketOptions options)
 {
     QMutexLocker lock(&s_managedTypesMutex);
     s_localServerOptions = options;
 }
+#endif
 
 /*!
     \qmlproperty url Host::hostUrl

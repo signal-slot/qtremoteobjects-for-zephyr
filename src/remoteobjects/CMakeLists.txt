@@ -9,7 +9,6 @@
 qt_internal_add_module(RemoteObjects
     QMAKE_MODULE_CONFIG remoteobjects_repc
     SOURCES
-        qconnection_local_backend.cpp qconnection_local_backend_p.h
         qconnection_tcpip_backend.cpp qconnection_tcpip_backend_p.h
         qconnectionfactories.cpp qconnectionfactories.h qconnectionfactories_p.h
         qremoteobjectabstractitemmodeladapter.cpp qremoteobjectabstractitemmodeladapter_p.h
@@ -46,6 +45,11 @@ qt_internal_add_module(RemoteObjects
 
 ## Scopes:
 #####################################################################
+
+qt_internal_extend_target(RemoteObjects CONDITION QT_FEATURE_localserver
+    SOURCES
+        qconnection_local_backend.cpp qconnection_local_backend_p.h
+)
 
 qt_internal_extend_target(RemoteObjects CONDITION QNX
     SOURCES
