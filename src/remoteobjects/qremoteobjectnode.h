@@ -7,7 +7,10 @@
 
 #include <QtCore/qsharedpointer.h>
 #include <QtCore/qmetaobject.h>
+#include <QtNetwork/qtnetworkglobal.h>
+#if QT_CONFIG(localserver)
 #include <QtNetwork/qlocalserver.h>
+#endif
 #include <QtRemoteObjects/qtremoteobjectglobal.h>
 #include <QtRemoteObjects/qremoteobjectregistry.h>
 #include <QtRemoteObjects/qremoteobjectdynamicreplica.h>
@@ -188,7 +191,9 @@ public:
     ~QRemoteObjectHost() override;
     QUrl hostUrl() const override;
     bool setHostUrl(const QUrl &hostAddress, AllowedSchemas allowedSchemas=BuiltInSchemasOnly) override;
+#if QT_CONFIG(localserver)
     static void setLocalServerOptions(QLocalServer::SocketOptions options);
+#endif
 
 Q_SIGNALS:
     void hostUrlChanged();
