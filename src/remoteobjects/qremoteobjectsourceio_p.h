@@ -22,7 +22,10 @@
 
 #include <QtCore/qiodevice.h>
 #include <QtCore/qscopedpointer.h>
+#include <QtNetwork/qtnetworkglobal.h>
+#if QT_CONFIG(localserver)
 #include <QtNetwork/qlocalserver.h>
+#endif
 
 QT_BEGIN_NAMESPACE
 
@@ -45,7 +48,9 @@ public:
     bool enableRemoting(QObject *object, const SourceApiMap *api, QObject *adapter = nullptr);
     bool disableRemoting(QObject *object);
     void newConnection(QtROIoDeviceBase *conn);
+#if QT_CONFIG(localserver)
     void setSocketOptions(QLocalServer::SocketOptions options);
+#endif
 
     QUrl serverAddress() const;
 
