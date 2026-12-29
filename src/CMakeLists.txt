@@ -3,7 +3,9 @@
 
 
 add_subdirectory(repparser)
-if(QT_FEATURE_localserver)
+# The library needs QtNetwork, but not its local sockets: without them (Zephyr
+# has none) it has the TCP backend only.
+if(TARGET Qt::Network)
     add_subdirectory(remoteobjects)
     if(TARGET Qt::Quick)
         add_subdirectory(remoteobjectsqml)
